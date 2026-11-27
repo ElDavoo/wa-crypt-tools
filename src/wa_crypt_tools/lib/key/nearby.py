@@ -90,6 +90,14 @@ TYPO_LIMIT = 4000
 
 def swap(key: str, changes: dict[int, str]) -> str:
     """The key with `changes` -- a {position: digit} map -- applied."""
+    # Two changes is nearly every guess. Join the unchanged slices; anything unusual takes the loop below.
+    try:
+        if len(changes) == 2:
+            first, second = sorted(changes)
+            if first >= 0 and second < len(key):
+                return "".join((key[:first], changes[first], key[first + 1 : second], changes[second], key[second + 1 :]))
+    except (TypeError, IndexError):
+        pass
     digits = list(key)
     for position, digit in changes.items():
         digits[position] = digit
