@@ -54,6 +54,10 @@ ocr = [
     # pytesseract depends on Pillow already, but lib/key/ocr.py imports PIL itself.
     "Pillow >= 10.0.0"
 ]
+# The progress bar of wadecrypt --no-mem and --buffer-size. Without it they work the same, silently.
+progress = [
+    "tqdm >= 4.66.3"
+]
 test = [
     "pytest >= 8.0.0",
     "pytest-cov >= 4.0.0",
@@ -70,6 +74,8 @@ test = [
     # ignore_missing_imports and the generated .pyi next to each _pb2.py -- which is what
     # makes the header messages checkable at all -- says nothing mypy can use.
     "types-protobuf >= 7.35.0",
+    # The `progress` extra, so that the bar is exercised and not only its absence.
+    "tqdm >= 4.66.3",
     "coveralls >= 3.3.0"
 ]
 

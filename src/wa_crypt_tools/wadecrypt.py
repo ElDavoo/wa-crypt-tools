@@ -19,6 +19,7 @@ from wa_crypt_tools.lib.key.keyfactory import KeyFactory
 from wa_crypt_tools.lib.key.nearby import typo_keys
 from wa_crypt_tools.lib.key.ocr import alternative_keys, looks_like_image
 from wa_crypt_tools.lib.logformat import setup_logging
+from wa_crypt_tools.lib.progress import reading_progress
 from wa_crypt_tools.lib.utils import encryptionloop, test_decompression
 
 # AES import party!
@@ -443,8 +444,8 @@ def decrypt(args):
     if args.buffer_size is not None or args.no_mem:
         buffer_size = args.buffer_size if args.buffer_size is not None else io.DEFAULT_BUFFER_SIZE
         try:
-            with Path(args.decrypted).open("wb") as f:
-                chunked_decrypt(db.file_hash, cipher, args.encrypted, f, buffer_size, args.no_decompress)
+            with Path(args.decrypted).open("wb") as f, reading_progress(args.encrypted, log) as encrypted:
+                chunked_decrypt(db.file_hash, cipher, encrypted, f, buffer_size, args.no_decompress)
         except IntegrityError as e:
             # The output was already streamed to disk, so there is nothing to write here:
             # --force only decides whether a partial file is an error or not.
