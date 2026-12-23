@@ -93,6 +93,9 @@ key15.py:51     : [I] Crypt15 / Raw key loaded
 wadecrypt.py:271        : [I] Done
 ```
 
+For a backup too big to load into RAM, pass `-nm`/`--no-mem`. That mode also shows a progress bar
+if you install the optional extra for it: `python -m pip install 'wa-crypt-tools[progress]'`.
+
 ## Encrypt a file with waencrypt (BETA)
 
 ```

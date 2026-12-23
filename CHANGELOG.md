@@ -5,6 +5,10 @@
 - **Python 3.11 or newer is required.** 3.10 reached end of life in October 2026; 3.15 is
   supported and tested in CI.
 
+- **A progress bar for `wadecrypt --no-mem` and `--buffer-size`** (issue #18). It is an
+  optional extra, `pip install 'wa-crypt-tools[progress]'`, and only drawn when stderr is a
+  terminal. Without it, or with stderr redirected, the output is what it was.
+
 - **The protobuf schema moved to edition 2026**, from 2023. Nothing on the wire changes, but
   the generated classes follow the edition's naming rules now: `C14_cipher` is `C14Cipher`,
   `C15_IV` is `C15IV` and `Key_Type` is `KeyType`. The modules keep their names. Code that

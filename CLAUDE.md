@@ -27,7 +27,7 @@ python -m pytest --cov          # with coverage (as CI runs it)
 python -m pytest tests/test_decrypt.py::TestDecryption::test_decryption15   # single test
 ```
 
-The full suite is 555 tests and takes around ten minutes with the `ocr` extra installed, five
+The full suite is 572 tests and takes around ten minutes with the `ocr` extra installed, five
 without: `tests/tools-invocation/` runs the console scripts as subprocesses, `waguess`
 brute-forces offsets over a 240 KB backup for each of the three formats -- plus once more for
 `tests/gui/`, which exercises the same search behind the window's "try harder" checkbox, and
@@ -43,7 +43,7 @@ machine" below describes; with no `_tkinter` at all the module skips once, at it
 `tests/gui/test_core.py` is unaffected either way -- see "The GUI" below for what makes that
 true, because it was not always.
 
-A run missing both optional pieces (no tesseract, no `_tkinter`) reports 510 passed and 17
+A run missing both optional pieces (no tesseract, no `_tkinter`) reports 527 passed and 17
 skips: 15 for OCR and 2 for Tk.
 
 
@@ -621,7 +621,7 @@ not encode a workaround for it.
 - Protobuf generated code lives in `src/wa_crypt_tools/proto/` and is excluded from coverage
   along with `tests/` (`.coveragerc`). `source` is scoped to `src/wa_crypt_tools`, so the
   reported TOTAL is the package's own number: **98.6%** with a display and tesseract, which is
-  what CI's Ubuntu leg measures. Eighteen of the twenty-five modules are at 100%, `gui/` and
+  what CI's Ubuntu leg measures. Nineteen of the twenty-six modules are at 100%, `gui/` and
   every `wa*.py` among them, and **30 statements** are all that is left uncovered anywhere:
   - `db12`/`db14`/`db15`, 2 each: the `except ValueError` around `cipher.decrypt`. AES-GCM's
     `decrypt` does not raise ValueError on a wrong key -- that is what `verify` is for -- so
